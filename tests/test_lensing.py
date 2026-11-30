@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 
 from src.lensing import Renderer, View, cutoff_radii, measure_ring
-from src.physics import (CRITICAL_IMPACT, SOURCE_DISTANCE_PC, einstein_arcsec, exact_deflection,
+from src.physics import (CRITICAL_IMPACT, PIXEL_SCALE, SOURCE_DISTANCE_PC, einstein_arcsec, exact_deflection,
                          second_order_deflection, shadow_arcsec, weak_deflection)
 from src.video import FRAMES, MINIMUM_OFFSET, transit_positions
 
@@ -71,7 +71,7 @@ def test_exact_deflection_weak_field_and_critical_limit():
 def test_transit_uniform_motion_and_impact_parameter():
     view = View.centered(1920, 1080, 6637, 3787)
     core = np.array([3260, 1785])
-    einstein_px = 40.347 / 0.059
+    einstein_px = 40.347 / PIXEL_SCALE
     positions = transit_positions(core, view, einstein_px)
     assert positions.shape == (FRAMES, 2)
     steps = np.diff(positions, axis=0)

@@ -37,7 +37,7 @@ def encoder(path):
     args = [
         "ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo",
         "-pixel_format", "rgb24", "-video_size", f"{WIDTH}x{HEIGHT}", "-framerate", str(FPS),
-        "-i", "pipe:0", "-an", "-c:v", "libx264", "-threads", "4", "-preset", "fast",
+        "-i", "pipe:0", "-an", "-c:v", "libx264", "-threads", "16", "-preset", "fast",
         "-pix_fmt", "yuv420p", "-crf", "18", "-movflags", "+faststart", str(path),
     ]
     process = subprocess.Popen(args, stdin=subprocess.PIPE)

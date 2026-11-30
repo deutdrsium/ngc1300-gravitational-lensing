@@ -120,7 +120,7 @@ def run(image_path, output):
     images, figures, videos = [output / name for name in ("images", "figures", "videos")]
     for directory in (images, figures, videos):
         directory.mkdir(parents=True, exist_ok=True)
-    cv2.setNumThreads(4)
+    cv2.setNumThreads(16)
     with Image.open(image_path) as input_image:
         source = np.asarray(input_image.convert("RGB"))
     core = find_core(source)

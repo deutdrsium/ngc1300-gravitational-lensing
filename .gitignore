@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Raw data & rendered outputs (keep repo lightweight; credit: NASA, ESA, Hubble Heritage Team)
+data/
+outputs/
+*.mp4
+*.avi
+*.mov
+*.gif
+paper/*.pdf
